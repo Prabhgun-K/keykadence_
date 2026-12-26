@@ -1,0 +1,99 @@
+'use client';
+
+import React from 'react';
+import { SwitchType } from '../../lib/audioEngine';
+
+interface CanvasHeaderProps {
+  cursorIndex: number;
+  totalChars: number;
+  isMuted: boolean;
+  switchType: SwitchType;
+  onToggleMute: () => void;
+  onSelectSwitch: (type: SwitchType) => void;
+  onReset: () => void;
+}
+
+export const CanvasHeader = ({
+  cursorIndex,
+  totalChars,
+  isMuted,
+  switchType,
+  onToggleMute,
+  onSelectSwitch,
+  onReset,
+}: CanvasHeaderProps) => {
+  const switchOptions: SwitchType[] = ['blue', 'brown', 'red'];
+
+  return React.createElement(
+    'div',
+    {
+      className:
+        'bg-zinc-900 border border-zinc-800 p-4 rounded-xl mb-4 flex flex-wrap justify-between items-center gap-4',
+    },
+    React.createElement(
+      'div',
+      { className: 'flex items-center gap-3' },
+      React.createElement(
+        'button',
+        {
+          type: 'button',
+          onClick: onToggleMute,
+          className:
+            'px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-2 ' +
+            (isMuted
+              ? 'bg-rose-950 text-rose-400 border border-rose-800/80'
+              : 'bg-zinc-800 text-emerald-400 border border-zinc-700 hover:bg-zinc-700'),
+        },
+        isMuted ? '🔇 Audio: Muted' : '🔊 Audio: On'
+      ),
+      React.createElement(
+        'div',
+        {
+          className:
+            'flex items-center gap-1 bg-zinc-950 p-1 rounded-lg border border-zinc-800 ' +
+            (isMuted ? 'opacity-40 pointer-events-none' : 'opacity-100'),
+        },
+        React.createElement(
+          'span',
+          { className: 'text-[10px] text-zinc-500 font-bold px-2 uppercase' },
+          'Switch'
+        ),
+        switchOptions.map((s) =>
+          React.createElement(
+            'button',
+            {
+              key: s,
+              type: 'button',
+              onClick: () => onSelectSwitch(s),
+              className:
+                'px-2.5 py-1 rounded-md text-xs font-bold capitalize transition-all cursor-pointer ' +
+                (switchType === s
+                  ? 'bg-cyan-500 text-zinc-950 shadow-sm'
+                  : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800'),
+            },
+            s
+          )
+        )
+      )
+    ),
+    React.createElement(
+      'div',
+      { className: 'flex items-center gap-4' },
+      React.createElement(
+        'span',
+        { className: 'font-mono text-xs text-zinc-400' },
+        cursorIndex + ' / ' + totalChars
+      ),
+      React.createElement(
+        'button',
+        {
+          type: 'button',
+          onClick: onReset,
+          className:
+            'px-3 py-1.5 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 rounded-lg text-xs transition-colors font-mono cursor-pointer border border-zinc-700',
+        },
+        'Reset Engine'
+      )
+    )
+  );
+};

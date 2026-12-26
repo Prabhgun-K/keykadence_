@@ -1,0 +1,37 @@
+[
+  {
+    "level": 1,
+    "title": "Home Row & Basic Rhythm",
+    "minWpm": 20,
+    "minAccuracy": 90,
+    "text": "asdf jkl; fdsa jkl; asdfghjkl; asdf jkl; asdfghjkl;"
+  },
+  {
+    "level": 2,
+    "title": "Upper Row & Common Bigrams",
+    "minWpm": 25,
+    "minAccuracy": 90,
+    "text": "the quick brown fox jumps over the lazy dog"
+  },
+  {
+    "level": 3,
+    "title": "Numbers & Basic Shift Modifiers",
+    "minWpm": 30,
+    "minAccuracy": 92,
+    "text": "Item 1 costs $10, Item 2 costs $25. Total amount is $35."
+  },
+  {
+    "level": 4,
+    "title": "Code Syntax & Symbol Operators",
+    "minWpm": 32,
+    "minAccuracy": 92,
+    "text": "const total = items.reduce((acc, curr) => acc + curr, 0);"
+  },
+  {
+    "level": 5,
+    "title": "Control Structures & Indentation",
+    "minWpm": 35,
+    "minAccuracy": 94,
+    "text": "if (user.isActive && user.hasPermission()) {\n\treturn true;\n}"
+  }
+]

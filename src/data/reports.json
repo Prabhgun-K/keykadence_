@@ -1,0 +1,49 @@
+[
+  {
+    "id": "incident-postmortem-04",
+    "title": "Incident Postmortem: Edge Cache Invalidation Latency",
+    "difficulty": "Intermediate",
+    "author": "Site Reliability Engineering",
+    "content": "1. EXECUTIVE SUMMARY\nAt 03:14 UTC on Tuesday, automated health probes detected a 420ms p99 latency spike across the ap-south-1 edge routing tier. The degradation persisted for eighteen minutes and impacted approximately 14 percent of authenticated API requests before traffic was drained to healthy secondary zones.\n\n2. ROOT CAUSE ANALYSIS\nPost-incident log correlation traced the bottleneck to a misconfigured TTL override deployed during routine schema migration. Instead of staggering key expirations across edge nodes, the override invalidated 1.4 million cached session profiles simultaneously, triggering an origin database connection storm across 18,000 active client sessions.\n\n3. MITIGATION AND RECOVERY\nOn-call engineers isolated the faulty configuration flag at 03:22 UTC and shifted read-heavy endpoints to dedicated replica pools. Baseline throughput of 14,500 requests per second was fully restored by 03:32 UTC with zero data loss or corrupted state writes.\n\n4. PREVENTIVE ACTION ITEMS\nPermanent safeguards now enforce randomized jitter on cache TTL windows, automated circuit-breaker thresholds whenever origin CPU utilization exceeds 75 percent for ninety seconds, and mandatory staging load tests prior to global configuration rollouts."
+  },
+  {
+    "id": "telemetry-benchmark-q4",
+    "title": "Q4 Keystroke Telemetry & Ergonomic Latency Audit",
+    "difficulty": "Intermediate",
+    "author": "Human-Computer Interaction Lab",
+    "content": "1. STUDY OVERVIEW\nBetween October and December, our telemetry pipeline captured 4,200 complete typing sessions across software engineers, technical writers, and undergraduate computer science cohorts. Each session logged sub-millisecond inter-key intervals, backspace recovery patterns, and sustained fatigue drift over multi-paragraph documents.\n\n2. QUANTITATIVE SPEED AND ACCURACY FINDINGS\nMean gross speed across all participants stabilized at 78.4 WPM with an uncorrected error rate of 1.8 percent. Alternating-hand digrams averaged 112ms per transition, whereas same-finger consecutive keystrokes introduced a 48ms mechanical penalty on standard tactile switches due to finger repositioning travel.\n\n3. FATIGUE AND ERROR CLUSTERING\nError frequency remained below 1.2 percent during the first 150 words of any technical passage, but climbed to 3.1 percent between words 250 and 400 when punctuation density exceeded twelve symbols per hundred characters. Brackets, semicolons, and camelCase shifts accounted for 64 percent of all backspace corrections.\n\n4. REMEDIATION RECOMMENDATIONS\nParticipants who completed three five-minute procedural remediation drills per week targeting their slowest four digrams reduced transition variance by 22 percent over fourteen days while increasing sustained net speed by 9.6 WPM."
+  },
+  {
+    "id": "distributed-consensus-eval",
+    "title": "Raft Consensus Throughput Under Network Partition",
+    "difficulty": "Advanced",
+    "author": "Distributed Systems Group",
+    "content": "1. EXPERIMENTAL ARCHITECTURE\nTo evaluate state-machine replication resilience under degraded WAN conditions, a five-node Raft cluster was deployed across isolated availability zones. Synthetic traffic generators injected asymmetric packet loss ranging from 5 to 25 percent alongside artificial jitter between leader and follower nodes.\n\n2. LEADER ELECTION STABILITY\nRandomized election timeouts configured between 150ms and 300ms prevented split-brain oscillations during transient packet drops while maintaining sub-second leader failover when the primary node was completely partitioned. Increasing timeout bounds beyond 800ms eliminated false elections entirely at the cost of slower recovery.\n\n3. REPLICATION THROUGHPUT AND STORAGE BOTTLENECKS\nUnder peak write contention of 9,200 committed log entries per second, batched AppendEntries RPCs reduced network serialization overhead by 61 percent compared to unbatched replication. However, synchronous disk fsync latency remained the primary throughput bottleneck on single-NVMe storage nodes during sustained log compaction.\n\n4. PRODUCTION TUNING CONCLUSIONS\nSeparating write-ahead log volumes onto dedicated low-latency NVMe drives and enabling pipeline replication allowed the cluster to sustain 12,800 writes per second under 10 percent packet loss while keeping p99 commit latency under 18 milliseconds."
+  },
+  {
+    "id": "ml-inference-profiling",
+    "title": "Quantized Transformer Inference Memory Profile",
+    "difficulty": "Advanced",
+    "author": "AI Infrastructure Team",
+    "content": "1. BENCHMARK OBJECTIVES\nThis report evaluates memory bandwidth efficiency and generation latency for 4-bit weight-only quantization compared against FP16 baselines on workstation-class GPUs. Tests were conducted across context lengths scaling from 1,024 to 16,384 tokens under concurrent multi-user request loads.\n\n2. MEMORY FOOTPRINT REDUCTION\nApplying group-wise 4-bit quantization reduced static model weight footprint by 3.4x without measurable degradation in downstream reasoning or code synthesis accuracy. Once context windows expanded past 8,192 tokens, dynamic key-value cache allocation accounted for 68 percent of total VRAM consumption.\n\n3. PAGED ATTENTION AND BATCH SCALING\nReplacing contiguous tensor pre-allocation with paged attention blocks eliminated external memory fragmentation across variable-length prompts. Concurrent batch capacity increased from 16 to 64 active streams on a single 24GB GPU while maintaining 94 percent memory utilization.\n\n4. LATENCY AND DEPLOYMENT SUMMARY\nEnd-to-end time-to-first-token dropped from 310ms to 94ms on 2,048-token prompts, and steady-state decode throughput reached 142 tokens per second. Quantized execution with paged KV caching is now approved as the default serving profile for local inference pipelines."
+  },
+  {
+    "id": "security-audit-oauth",
+    "title": "Zero-Trust Session Token Rotation Compliance Report",
+    "difficulty": "Beginner",
+    "author": "Application Security Team",
+    "content": "1. AUDIT SCOPE AND METHODOLOGY\nDuring the fourth-quarter security review, automated scanners and manual penetration testers audited 34 client-facing web services and internal API gateways. The review focused on token storage hygiene, refresh rotation enforcement, and cross-site request forgery protections.\n\n2. TOKEN LIFETIME AND STORAGE COMPLIANCE\nAll 34 audited services confirmed full adoption of short-lived JWT access tokens paired with HTTP-only, Secure, SameSite-Strict refresh cookies. Average access token lifetime was reduced from 24 hours to 15 minutes, sharply narrowing the exposure window in the event of client-side memory inspection.\n\n3. REPLAY DETECTION VERIFICATION\nAutomated token-family tracking successfully detected and revoked 100 percent of simulated duplicate refresh attempts during staging penetration tests. When an expired refresh token was replayed, the authorization server immediately invalidated the entire session lineage and forced re-authentication.\n\n4. REMAINING REMEDIATION TASKS\nTwo legacy reporting subdomains still permit wildcard CORS origins on non-sensitive metrics endpoints and lack strict Content-Security-Policy nonces across legacy subdomains. Engineering teams have scheduled patch deployments for both endpoints prior to the next compliance checkpoint."
+  },
+  {
+  "id": "report-extra-1",
+  "title": "Queue Backpressure & Retry Audit",
+  "author": "Platform Reliability Team",
+  "content": "1. OBSERVATION\nDuring peak ingestion bursts exceeding 18,000 events per second, downstream worker pools experienced non-linear queue growth because retry storms overlapped with fresh producer traffic.\n\n2. REMEDIATION\nIntroducing bounded token-bucket rate limiters alongside jittered exponential backoff lowered tail queue latency from 4.8 seconds to 210ms while maintaining 99.98 percent delivery success across all consumer shards."
+},
+{
+  "id": "report-extra-2",
+  "title": "Edge Cache Compression Study",
+  "author": "Network Performance Group",
+  "content": "1. METHODOLOGY\nStatic JSON payloads ranging from 12KB to 640KB were benchmarked using Brotli level 5 versus Gzip level 6 across mobile and broadband clients in three geographic regions.\n\n2. RESULTS\nBrotli reduced average transfer size by 22.4 percent with less than 1.6ms of additional decompression overhead on mid-tier devices, cutting first-payload time by 140ms on constrained cellular links."
+}
+]

@@ -1,0 +1,492 @@
+[
+  {
+    "id": "c-1",
+    "title": "Binary Search in Sorted Array",
+    "language": "C",
+    "question": "Locate the index of a target integer in a sorted array using O(log n) binary search, returning -1 if not found.",
+    "content": "int binarySearch(const int arr[], int n, int target) {\n    int low = 0, high = n - 1;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        if (arr[mid] == target) return mid;\n        if (arr[mid] < target) low = mid + 1;\n        else high = mid - 1;\n    }\n    return -1;\n}"
+  },
+  {
+    "id": "c-2",
+    "title": "In-Place String Reversal",
+    "language": "C",
+    "question": "Reverse a mutable null-terminated C string in place using two converging pointers.",
+    "content": "#include <string.h>\n\nvoid reverseString(char *str) {\n    if (!str) return;\n    size_t left = 0, right = strlen(str);\n    if (right == 0) return;\n    right--;\n    while (left < right) {\n        char tmp = str[left];\n        str[left++] = str[right];\n        str[right--] = tmp;\n    }\n}"
+  },
+  {
+    "id": "c-3",
+    "title": "Greatest Common Divisor",
+    "language": "C",
+    "question": "Compute the GCD of two non-negative integers using the iterative Euclidean algorithm.",
+    "content": "int gcd(int a, int b) {\n    while (b != 0) {\n        int temp = b;\n        b = a % b;\n        a = temp;\n    }\n    return a < 0 ? -a : a;\n}"
+  },
+  {
+    "id": "c-4",
+    "title": "Maximum Subarray Sum (Kadane)",
+    "language": "C",
+    "question": "Find the largest sum of any contiguous subarray in a single O(n) pass.",
+    "content": "int maxSubArray(const int nums[], int n) {\n    int best = nums[0];\n    int current = nums[0];\n    for (int i = 1; i < n; i++) {\n        current = (nums[i] > current + nums[i]) ? nums[i] : current + nums[i];\n        if (current > best) best = current;\n    }\n    return best;\n}"
+  },
+  {
+    "id": "c-5",
+    "title": "Insertion Sort",
+    "language": "C",
+    "question": "Sort an integer array in ascending order in place using insertion sort.",
+    "content": "void insertionSort(int arr[], int n) {\n    for (int i = 1; i < n; i++) {\n        int key = arr[i];\n        int j = i - 1;\n        while (j >= 0 && arr[j] > key) {\n            arr[j + 1] = arr[j];\n            j--;\n        }\n        arr[j + 1] = key;\n    }\n}"
+  },
+  {
+    "id": "c-6",
+    "title": "Iterative Fibonacci",
+    "language": "C",
+    "question": "Compute the nth Fibonacci number iteratively in O(n) time and O(1) space.",
+    "content": "long long fibonacci(int n) {\n    if (n <= 1) return n;\n    long long prev = 0, curr = 1;\n    for (int i = 2; i <= n; i++) {\n        long long next = prev + curr;\n        prev = curr;\n        curr = next;\n    }\n    return curr;\n}"
+  },
+  {
+    "id": "c-7",
+    "title": "Check Prime Number",
+    "language": "C",
+    "question": "Return 1 if an integer is prime and 0 otherwise by testing divisors up to sqrt(n).",
+    "content": "int isPrime(int n) {\n    if (n <= 1) return 0;\n    if (n <= 3) return 1;\n    if (n % 2 == 0 || n % 3 == 0) return 0;\n    for (int i = 5; i * i <= n; i += 6) {\n        if (n % i == 0 || n % (i + 2) == 0) return 0;\n    }\n    return 1;\n}"
+  },
+  {
+    "id": "c-8",
+    "title": "Merge Two Sorted Arrays",
+    "language": "C",
+    "question": "Merge two sorted integer arrays a and b into an output buffer out in sorted order.",
+    "content": "void mergeSorted(const int a[], int na, const int b[], int nb, int out[]) {\n    int i = 0, j = 0, k = 0;\n    while (i < na && j < nb) {\n        if (a[i] <= b[j]) out[k++] = a[i++];\n        else out[k++] = b[j++];\n    }\n    while (i < na) out[k++] = a[i++];\n    while (j < nb) out[k++] = b[j++];\n}"
+  },
+  {
+    "id": "c-9",
+    "title": "Palindrome Check",
+    "language": "C",
+    "question": "Check whether a null-terminated string reads the same forward and backward.",
+    "content": "#include <string.h>\n\nint isPalindrome(const char *s) {\n    size_t left = 0, right = strlen(s);\n    if (right == 0) return 1;\n    right--;\n    while (left < right) {\n        if (s[left++] != s[right--]) return 0;\n    }\n    return 1;\n}"
+  },
+  {
+    "id": "c-10",
+    "title": "Count Set Bits",
+    "language": "C",
+    "question": "Count the number of 1 bits in an unsigned integer using Brian Kernighan's trick.",
+    "content": "int countSetBits(unsigned int n) {\n    int count = 0;\n    while (n != 0) {\n        n &= (n - 1);\n        count++;\n    }\n    return count;\n}"
+  },
+  {
+    "id": "cpp-1",
+    "title": "Two-Sum Hash Map Lookup",
+    "language": "C++",
+    "question": "Find two indices in a vector whose values add up to target in O(n) average time using an unordered_map.",
+    "content": "#include <unordered_map>\n#include <vector>\n\nstd::vector<int> twoSum(const std::vector<int>& nums, int target) {\n    std::unordered_map<int, int> seen;\n    for (int i = 0; i < static_cast<int>(nums.size()); ++i) {\n        int need = target - nums[i];\n        if (seen.count(need)) return {seen[need], i};\n        seen[nums[i]] = i;\n    }\n    return {};\n}"
+  },
+  {
+    "id": "cpp-2",
+    "title": "Kadane Maximum Subarray Sum",
+    "language": "C++",
+    "question": "Compute the largest contiguous subarray sum in a single linear pass.",
+    "content": "#include <algorithm>\n#include <vector>\n\nint maxSubArray(const std::vector<int>& nums) {\n    int best = nums[0], current = nums[0];\n    for (size_t i = 1; i < nums.size(); ++i) {\n        current = std::max(nums[i], current + nums[i]);\n        best = std::max(best, current);\n    }\n    return best;\n}"
+  },
+  {
+    "id": "cpp-3",
+    "title": "Binary Search Template",
+    "language": "C++",
+    "question": "Return the index of target inside a sorted vector, or -1 if absent.",
+    "content": "#include <vector>\n\nint binarySearch(const std::vector<int>& nums, int target) {\n    int low = 0, high = static_cast<int>(nums.size()) - 1;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        if (nums[mid] == target) return mid;\n        if (nums[mid] < target) low = mid + 1;\n        else high = mid - 1;\n    }\n    return -1;\n}"
+  },
+  {
+    "id": "cpp-4",
+    "title": "Valid Parentheses Stack",
+    "language": "C++",
+    "question": "Verify that every opening bracket in a string is closed in the proper order using std::stack.",
+    "content": "#include <stack>\n#include <string>\n\nbool isValidBrackets(const std::string& s) {\n    std::stack<char> st;\n    for (char ch : s) {\n        if (ch == '(' || ch == '[' || ch == '{') {\n            st.push(ch);\n        } else {\n            if (st.empty()) return false;\n            char top = st.top(); st.pop();\n            if ((ch == ')' && top != '(') || (ch == ']' && top != '[') || (ch == '}' && top != '{'))\n                return false;\n        }\n    }\n    return st.empty();\n}"
+  },
+  {
+    "id": "cpp-5",
+    "title": "Merge Overlapping Intervals",
+    "language": "C++",
+    "question": "Sort intervals by start time and merge all overlapping ranges.",
+    "content": "#include <algorithm>\n#include <vector>\n\nstd::vector<std::vector<int>> mergeIntervals(std::vector<std::vector<int>>& intervals) {\n    if (intervals.empty()) return {};\n    std::sort(intervals.begin(), intervals.end());\n    std::vector<std::vector<int>> merged = {intervals[0]};\n    for (size_t i = 1; i < intervals.size(); ++i) {\n        if (intervals[i][0] <= merged.back()[1])\n            merged.back()[1] = std::max(merged.back()[1], intervals[i][1]);\n        else\n            merged.push_back(intervals[i]);\n    }\n    return merged;\n}"
+  },
+  {
+    "id": "cpp-6",
+    "title": "Longest Common Prefix",
+    "language": "C++",
+    "question": "Find the longest shared prefix across a vector of strings.",
+    "content": "#include <string>\n#include <vector>\n\nstd::string longestCommonPrefix(const std::vector<std::string>& strs) {\n    if (strs.empty()) return \"\";\n    std::string prefix = strs[0];\n    for (size_t i = 1; i < strs.size(); ++i) {\n        while (strs[i].find(prefix) != 0) {\n            prefix.pop_back();\n            if (prefix.empty()) return \"\";\n        }\n    }\n    return prefix;\n}"
+  },
+  {
+    "id": "cpp-7",
+    "title": "Move Zeroes In Place",
+    "language": "C++",
+    "question": "Shift all zeroes to the end of a vector while preserving the relative order of non-zero elements.",
+    "content": "#include <utility>\n#include <vector>\n\nvoid moveZeroes(std::vector<int>& nums) {\n    size_t write = 0;\n    for (size_t read = 0; read < nums.size(); ++read) {\n        if (nums[read] != 0) {\n            std::swap(nums[write++], nums[read]);\n        }\n    }\n}"
+  },
+  {
+    "id": "cpp-8",
+    "title": "Reverse Words Order Check",
+    "language": "C++",
+    "question": "Reverse the characters of a string in place using two iterators.",
+    "content": "#include <string>\n#include <utility>\n\nvoid reverseText(std::string& text) {\n    if (text.empty()) return;\n    size_t left = 0, right = text.size() - 1;\n    while (left < right) {\n        std::swap(text[left++], text[right--]);\n    }\n}"
+  },
+  {
+    "id": "cpp-9",
+    "title": "Check Anagram Strings",
+    "language": "C++",
+    "question": "Determine if two lowercase ASCII strings are anagrams using a fixed 26-slot frequency array.",
+    "content": "#include <array>\n#include <string>\n\nbool isAnagram(const std::string& a, const std::string& b) {\n    if (a.size() != b.size()) return false;\n    std::array<int, 26> freq{};\n    for (size_t i = 0; i < a.size(); ++i) {\n        freq[a[i] - 'a']++;\n        freq[b[i] - 'a']--;\n    }\n    for (int count : freq) if (count != 0) return false;\n    return true;\n}"
+  },
+  {
+    "id": "cpp-10",
+    "title": "Single Number XOR",
+    "language": "C++",
+    "question": "Find the unique integer in a vector where every other element appears twice using bitwise XOR.",
+    "content": "#include <vector>\n\nint singleNumber(const std::vector<int>& nums) {\n    int result = 0;\n    for (int val : nums) {\n        result ^= val;\n    }\n    return result;\n}"
+  },
+  {
+    "id": "java-1",
+    "title": "Valid Parentheses Stack Checker",
+    "language": "Java",
+    "question": "Verify that every opening bracket in a string is properly matched and closed in order using ArrayDeque.",
+    "content": "import java.util.ArrayDeque;\nimport java.util.Deque;\n\npublic class BracketValidator {\n    public static boolean isValid(String s) {\n        Deque<Character> stack = new ArrayDeque<>();\n        for (char ch : s.toCharArray()) {\n            if (ch == '(' || ch == '[' || ch == '{') {\n                stack.push(ch);\n            } else {\n                if (stack.isEmpty()) return false;\n                char top = stack.pop();\n                if ((ch == ')' && top != '(') || (ch == ']' && top != '[') || (ch == '}' && top != '{')) {\n                    return false;\n                }\n            }\n        }\n        return stack.isEmpty();\n    }\n}"
+  },
+  {
+    "id": "java-2",
+    "title": "Coin Change Minimum Coins",
+    "language": "Java",
+    "question": "Find the fewest coins required to make a target amount using bottom-up dynamic programming, or -1 if impossible.",
+    "content": "import java.util.Arrays;\n\npublic class CoinChange {\n    public static int coinChange(int[] coins, int amount) {\n        int max = amount + 1;\n        int[] dp = new int[amount + 1];\n        Arrays.fill(dp, max);\n        dp[0] = 0;\n        for (int a = 1; a <= amount; a++) {\n            for (int coin : coins) {\n                if (coin <= a) {\n                    dp[a] = Math.min(dp[a], dp[a - coin] + 1);\n                }\n            }\n        }\n        return dp[amount] > amount ? -1 : dp[amount];\n    }\n}"
+  },
+  {
+    "id": "java-3",
+    "title": "Two-Sum HashMap",
+    "language": "Java",
+    "question": "Return indices of two numbers that add up to target using a single-pass HashMap.",
+    "content": "import java.util.HashMap;\nimport java.util.Map;\n\npublic class TwoSum {\n    public static int[] solve(int[] nums, int target) {\n        Map<Integer, Integer> seen = new HashMap<>();\n        for (int i = 0; i < nums.length; i++) {\n            int need = target - nums[i];\n            if (seen.containsKey(need)) {\n                return new int[] { seen.get(need), i };\n            }\n            seen.put(nums[i], i);\n        }\n        return new int[0];\n    }\n}"
+  },
+  {
+    "id": "java-4",
+    "title": "Binary Search",
+    "language": "Java",
+    "question": "Search a sorted integer array in O(log n) time and return the matching index or -1.",
+    "content": "public class BinarySearch {\n    public static int search(int[] nums, int target) {\n        int low = 0, high = nums.length - 1;\n        while (low <= high) {\n            int mid = low + (high - low) / 2;\n            if (nums[mid] == target) return mid;\n            if (nums[mid] < target) low = mid + 1;\n            else high = mid - 1;\n        }\n        return -1;\n    }\n}"
+  },
+  {
+    "id": "java-5",
+    "title": "Coin Change II Total Ways",
+    "language": "Java",
+    "question": "Count the total number of distinct coin combinations that sum to amount using 1D DP.",
+    "content": "public class CoinChangeWays {\n    public static int change(int amount, int[] coins) {\n        int[] dp = new int[amount + 1];\n        dp[0] = 1;\n        for (int coin : coins) {\n            for (int a = coin; a <= amount; a++) {\n                dp[a] += dp[a - coin];\n            }\n        }\n        return dp[amount];\n    }\n}"
+  },
+  {
+    "id": "java-6",
+    "title": "Maximum Subarray (Kadane)",
+    "language": "Java",
+    "question": "Find the maximum sum of any contiguous subarray in linear time.",
+    "content": "public class MaxSubArray {\n    public static int solve(int[] nums) {\n        int best = nums[0], current = nums[0];\n        for (int i = 1; i < nums.length; i++) {\n            current = Math.max(nums[i], current + nums[i]);\n            best = Math.max(best, current);\n        }\n        return best;\n    }\n}"
+  },
+  {
+    "id": "java-7",
+    "title": "Group Anagrams",
+    "language": "Java",
+    "question": "Group an array of strings into lists of anagrams using sorted character keys.",
+    "content": "import java.util.*;\n\npublic class GroupAnagrams {\n    public static List<List<String>> group(String[] words) {\n        Map<String, List<String>> map = new HashMap<>();\n        for (String w : words) {\n            char[] chars = w.toCharArray();\n            Arrays.sort(chars);\n            String key = new String(chars);\n            map.computeIfAbsent(key, k -> new ArrayList<>()).add(w);\n        }\n        return new ArrayList<>(map.values());\n    }\n}"
+  },
+  {
+    "id": "java-8",
+    "title": "Contains Duplicate",
+    "language": "Java",
+    "question": "Return true if any integer appears at least twice in the array using a HashSet.",
+    "content": "import java.util.HashSet;\nimport java.util.Set;\n\npublic class Duplicates {\n    public static boolean containsDuplicate(int[] nums) {\n        Set<Integer> seen = new HashSet<>();\n        for (int n : nums) {\n            if (!seen.add(n)) return true;\n        }\n        return false;\n    }\n}"
+  },
+  {
+    "id": "java-9",
+    "title": "Valid Palindrome",
+    "language": "Java",
+    "question": "Check whether a string is a palindrome while ignoring punctuation and casing.",
+    "content": "public class Palindrome {\n    public static boolean isValid(String s) {\n        int left = 0, right = s.length() - 1;\n        while (left < right) {\n            while (left < right && !Character.isLetterOrDigit(s.charAt(left))) left++;\n            while (left < right && !Character.isLetterOrDigit(s.charAt(right))) right--;\n            if (Character.toLowerCase(s.charAt(left)) != Character.toLowerCase(s.charAt(right))) return false;\n            left++;\n            right--;\n        }\n        return true;\n    }\n}"
+  },
+  {
+    "id": "java-10",
+    "title": "Best Time to Buy and Sell Stock",
+    "language": "Java",
+    "question": "Find the maximum profit achievable from a single buy followed by a single sell.",
+    "content": "public class StockProfit {\n    public static int maxProfit(int[] prices) {\n        int minPrice = Integer.MAX_VALUE;\n        int maxProfit = 0;\n        for (int price : prices) {\n            if (price < minPrice) minPrice = price;\n            else maxProfit = Math.max(maxProfit, price - minPrice);\n        }\n        return maxProfit;\n    }\n}"
+  },
+  {
+    "id": "py-1",
+    "title": "Group Anagrams with Defaultdict",
+    "language": "Python",
+    "question": "Group words that contain the exact same characters by indexing them under their sorted signature.",
+    "content": "from collections import defaultdict\n\ndef group_anagrams(words: list[str]) -> list[list[str]]:\n    buckets: dict[str, list[str]] = defaultdict(list)\n    for word in words:\n        key = \"\".join(sorted(word))\n        buckets[key].append(word)\n    return list(buckets.values())"
+  },
+  {
+    "id": "py-2",
+    "title": "Merge Overlapping Intervals",
+    "language": "Python",
+    "question": "Sort intervals by start time and merge any overlapping or touching ranges.",
+    "content": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    intervals.sort(key=lambda pair: pair[0])\n    merged = [intervals[0]]\n    for start, end in intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged"
+  },
+  {
+    "id": "py-3",
+    "title": "Two-Sum Dictionary Lookup",
+    "language": "Python",
+    "question": "Return indices of two numbers that add up to target using a single-pass dict.",
+    "content": "def two_sum(nums: list[int], target: int) -> list[int]:\n    seen: dict[int, int] = {}\n    for idx, val in enumerate(nums):\n        need = target - val\n        if need in seen:\n            return [seen[need], idx]\n        seen[val] = idx\n    return []"
+  },
+  {
+    "id": "py-4",
+    "title": "Binary Search",
+    "language": "Python",
+    "question": "Find the index of target inside a sorted list, returning -1 if not found.",
+    "content": "def binary_search(nums: list[int], target: int) -> int:\n    low, high = 0, len(nums) - 1\n    while low <= high:\n        mid = low + (high - low) // 2\n        if nums[mid] == target:\n            return mid\n        if nums[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1"
+  },
+  {
+    "id": "py-5",
+    "title": "Valid Parentheses",
+    "language": "Python",
+    "question": "Check whether a string of brackets is properly balanced using a list stack.",
+    "content": "def is_valid_brackets(s: str) -> bool:\n    stack: list[str] = []\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    for ch in s:\n        if ch in pairs:\n            if not stack or stack.pop() != pairs[ch]:\n                return False\n        else:\n            stack.append(ch)\n    return len(stack) == 0"
+  },
+  {
+    "id": "py-6",
+    "title": "Longest Substring Without Repeating",
+    "language": "Python",
+    "question": "Compute the length of the longest substring with all unique characters using a sliding window.",
+    "content": "def length_of_longest_substring(s: str) -> int:\n    last_seen: dict[str, int] = {}\n    start = 0\n    best = 0\n    for end, ch in enumerate(s):\n        if ch in last_seen and last_seen[ch] >= start:\n            start = last_seen[ch] + 1\n        last_seen[ch] = end\n        best = max(best, end - start + 1)\n    return best"
+  },
+  {
+    "id": "py-7",
+    "title": "Top K Frequent Elements",
+    "language": "Python",
+    "question": "Return the k most frequent numbers from a list using Counter.",
+    "content": "from collections import Counter\n\ndef top_k_frequent(nums: list[int], k: int) -> list[int]:\n    counts = Counter(nums)\n    return [num for num, _ in counts.most_common(k)]"
+  },
+  {
+    "id": "py-8",
+    "title": "Flatten Nested List",
+    "language": "Python",
+    "question": "Recursively flatten an arbitrarily nested list of integers into a single flat list.",
+    "content": "def flatten(items: list) -> list:\n    result: list = []\n    for item in items:\n        if isinstance(item, list):\n            result.extend(flatten(item))\n        else:\n            result.append(item)\n    return result"
+  },
+  {
+    "id": "py-9",
+    "title": "Fibonacci Generator",
+    "language": "Python",
+    "question": "Yield the first n Fibonacci numbers lazily using a Python generator.",
+    "content": "def fib_sequence(n: int):\n    a, b = 0, 1\n    for _ in range(n):\n        yield a\n        a, b = b, a + b"
+  },
+  {
+    "id": "py-10",
+    "title": "Debounce Decorator",
+    "language": "Python",
+    "question": "Create a simple decorator that caches function results by positional arguments.",
+    "content": "from functools import wraps\n\ndef memoize(fn):\n    cache: dict = {}\n    @wraps(fn)\n    def wrapper(*args):\n        if args not in cache:\n            cache[args] = fn(*args)\n        return cache[args]\n    return wrapper"
+  },
+  {
+    "id": "cs-1",
+    "title": "Palindrome Check with Two Pointers",
+    "language": "C#",
+    "question": "Determine whether a string reads the same forward and backward while ignoring non-alphanumeric characters.",
+    "content": "public static class StringHelpers\n{\n    public static bool IsPalindrome(string input)\n    {\n        int left = 0, right = input.Length - 1;\n        while (left < right)\n        {\n            while (left < right && !char.IsLetterOrDigit(input[left])) left++;\n            while (left < right && !char.IsLetterOrDigit(input[right])) right--;\n            if (char.ToLower(input[left++]) != char.ToLower(input[right--]))\n                return false;\n        }\n        return true;\n    }\n}"
+  },
+  {
+    "id": "cs-2",
+    "title": "Character Frequency Counter",
+    "language": "C#",
+    "question": "Count occurrences of each character in a string using a Dictionary.",
+    "content": "using System.Collections.Generic;\n\npublic static class FrequencyCounter\n{\n    public static Dictionary<char, int> CountChars(string text)\n    {\n        var counts = new Dictionary<char, int>();\n        foreach (char ch in text)\n        {\n            counts[ch] = counts.TryGetValue(ch, out int val) ? val + 1 : 1;\n        }\n        return counts;\n    }\n}"
+  },
+  {
+    "id": "cs-3",
+    "title": "Two-Sum Dictionary",
+    "language": "C#",
+    "question": "Return indices of two numbers that sum to target in O(n) average time.",
+    "content": "using System.Collections.Generic;\n\npublic static class TwoSumSolver\n{\n    public static int[] Solve(int[] nums, int target)\n    {\n        var seen = new Dictionary<int, int>();\n        for (int i = 0; i < nums.Length; i++)\n        {\n            int need = target - nums[i];\n            if (seen.TryGetValue(need, out int idx))\n                return new[] { idx, i };\n            seen[nums[i]] = i;\n        }\n        return new int[0];\n    }\n}"
+  },
+  {
+    "id": "cs-4",
+    "title": "Binary Search",
+    "language": "C#",
+    "question": "Locate target in a sorted array using iterative binary search.",
+    "content": "public static class SearchHelper\n{\n    public static int BinarySearch(int[] nums, int target)\n    {\n        int low = 0, high = nums.Length - 1;\n        while (low <= high)\n        {\n            int mid = low + (high - low) / 2;\n            if (nums[mid] == target) return mid;\n            if (nums[mid] < target) low = mid + 1;\n            else high = mid - 1;\n        }\n        return -1;\n    }\n}"
+  },
+  {
+    "id": "cs-5",
+    "title": "Valid Parentheses",
+    "language": "C#",
+    "question": "Validate balanced parentheses, brackets, and braces using Stack<char>.",
+    "content": "using System.Collections.Generic;\n\npublic static class Brackets\n{\n    public static bool IsValid(string s)\n    {\n        var stack = new Stack<char>();\n        foreach (char ch in s)\n        {\n            if (ch == '(' || ch == '[' || ch == '{') stack.Push(ch);\n            else\n            {\n                if (stack.Count == 0) return false;\n                char top = stack.Pop();\n                if ((ch == ')' && top != '(') || (ch == ']' && top != '[') || (ch == '}' && top != '{'))\n                    return false;\n            }\n        }\n        return stack.Count == 0;\n    }\n}"
+  },
+  {
+    "id": "cs-6",
+    "title": "Contains Duplicate",
+    "language": "C#",
+    "question": "Return true if any element appears more than once in the input array.",
+    "content": "using System.Collections.Generic;\n\npublic static class ArrayChecks\n{\n    public static bool HasDuplicate(int[] nums)\n    {\n        var seen = new HashSet<int>();\n        foreach (int n in nums)\n        {\n            if (!seen.Add(n)) return true;\n        }\n        return false;\n    }\n}"
+  },
+  {
+    "id": "cs-7",
+    "title": "Maximum Subarray Sum",
+    "language": "C#",
+    "question": "Find the highest contiguous subarray sum using Kadane's algorithm.",
+    "content": "using System;\n\npublic static class Kadane\n{\n    public static int MaxSubArray(int[] nums)\n    {\n        int best = nums[0], current = nums[0];\n        for (int i = 1; i < nums.Length; i++)\n        {\n            current = Math.Max(nums[i], current + nums[i]);\n            best = Math.Max(best, current);\n        }\n        return best;\n    }\n}"
+  },
+  {
+    "id": "cs-8",
+    "title": "Reverse Array In Place",
+    "language": "C#",
+    "question": "Reverse a generic array in place using two pointers.",
+    "content": "public static class ArrayUtils\n{\n    public static void Reverse<T>(T[] items)\n    {\n        int left = 0, right = items.Length - 1;\n        while (left < right)\n        {\n            (items[left], items[right]) = (items[right], items[left]);\n            left++;\n            right--;\n        }\n    }\n}"
+  },
+  {
+    "id": "cs-9",
+    "title": "Iterative Fibonacci",
+    "language": "C#",
+    "question": "Return the nth Fibonacci number using O(1) auxiliary memory.",
+    "content": "public static class MathSeries\n{\n    public static long Fibonacci(int n)\n    {\n        if (n <= 1) return n;\n        long prev = 0, curr = 1;\n        for (int i = 2; i <= n; i++)\n        {\n            long next = prev + curr;\n            prev = curr;\n            curr = next;\n        }\n        return curr;\n    }\n}"
+  },
+  {
+    "id": "cs-10",
+    "title": "Group Words by Length",
+    "language": "C#",
+    "question": "Group a list of words into a dictionary keyed by string length using LINQ.",
+    "content": "using System.Collections.Generic;\nusing System.Linq;\n\npublic static class WordGrouper\n{\n    public static Dictionary<int, List<string>> ByLength(IEnumerable<string> words)\n    {\n        return words\n            .GroupBy(w => w.Length)\n            .ToDictionary(g => g.Key, g => g.ToList());\n    }\n}"
+  },
+  {
+    "id": "js-1",
+    "title": "Debounce Event Scheduler",
+    "language": "JavaScript",
+    "question": "Wrap a callback so it only runs after waitMs milliseconds have elapsed since the last call.",
+    "content": "export function debounce(fn, waitMs = 250) {\n  let timerId = null;\n  return function (...args) {\n    if (timerId !== null) clearTimeout(timerId);\n    timerId = setTimeout(() => fn.apply(this, args), waitMs);\n  };\n}"
+  },
+  {
+    "id": "js-2",
+    "title": "Chunk Array into Fixed Batches",
+    "language": "JavaScript",
+    "question": "Split an array into consecutive sub-arrays of length size.",
+    "content": "export function chunkArray(items, size) {\n  if (size <= 0) throw new Error('Size must be positive');\n  const result = [];\n  for (let i = 0; i < items.length; i += size) {\n    result.push(items.slice(i, i + size));\n  }\n  return result;\n}"
+  },
+  {
+    "id": "js-3",
+    "title": "Fisher-Yates Array Shuffle",
+    "language": "JavaScript",
+    "question": "Shuffle a shallow copy of an array uniformly in O(n) time.",
+    "content": "export function shuffle(items) {\n  const copy = [...items];\n  for (let i = copy.length - 1; i > 0; i--) {\n    const j = Math.floor(Math.random() * (i + 1));\n    [copy[i], copy[j]] = [copy[j], copy[i]];\n  }\n  return copy;\n}"
+  },
+  {
+    "id": "js-4",
+    "title": "Throttle Function",
+    "language": "JavaScript",
+    "question": "Ensure a callback executes at most once every limitMs milliseconds.",
+    "content": "export function throttle(fn, limitMs = 200) {\n  let lastRun = 0;\n  return function (...args) {\n    const now = Date.now();\n    if (now - lastRun >= limitMs) {\n      lastRun = now;\n      fn.apply(this, args);\n    }\n  };\n}"
+  },
+  {
+    "id": "js-5",
+    "title": "Deep Clone Plain Object",
+    "language": "JavaScript",
+    "question": "Recursively clone nested plain objects and arrays without sharing references.",
+    "content": "export function deepClone(value) {\n  if (value === null || typeof value !== 'object') return value;\n  if (Array.isArray(value)) return value.map(deepClone);\n  const copy = {};\n  for (const [k, v] of Object.entries(value)) {\n    copy[k] = deepClone(v);\n  }\n  return copy;\n}"
+  },
+  {
+    "id": "js-6",
+    "title": "Group By Key Helper",
+    "language": "JavaScript",
+    "question": "Group an array of objects into a plain object keyed by a selector callback.",
+    "content": "export function groupBy(items, keyFn) {\n  return items.reduce((acc, item) => {\n    const key = keyFn(item);\n    if (!acc[key]) acc[key] = [];\n    acc[key].push(item);\n    return acc;\n  }, {});\n}"
+  },
+  {
+    "id": "js-7",
+    "title": "Flatten Array Recursively",
+    "language": "JavaScript",
+    "question": "Flatten nested arrays of arbitrary depth into a single one-dimensional array.",
+    "content": "export function flattenDeep(arr) {\n  return arr.reduce((flat, item) => {\n    return flat.concat(Array.isArray(item) ? flattenDeep(item) : item);\n  }, []);\n}"
+  },
+  {
+    "id": "js-8",
+    "title": "Unique Values by Key",
+    "language": "JavaScript",
+    "question": "Deduplicate an array of objects based on a key selector using a Set.",
+    "content": "export function uniqueBy(items, keyFn) {\n  const seen = new Set();\n  return items.filter((item) => {\n    const key = keyFn(item);\n    if (seen.has(key)) return false;\n    seen.add(key);\n    return true;\n  });\n}"
+  },
+  {
+    "id": "js-9",
+    "title": "Promise Timeout Wrapper",
+    "language": "JavaScript",
+    "question": "Reject a promise if it does not settle within timeoutMs milliseconds.",
+    "content": "export function withTimeout(promise, timeoutMs) {\n  const timeout = new Promise((_, reject) => {\n    setTimeout(() => reject(new Error('Operation timed out')), timeoutMs);\n  });\n  return Promise.race([promise, timeout]);\n}"
+  },
+  {
+    "id": "js-10",
+    "title": "Memoize Single-Arg Function",
+    "language": "JavaScript",
+    "question": "Cache return values of a pure single-argument function using a Map.",
+    "content": "export function memoize(fn) {\n  const cache = new Map();\n  return (arg) => {\n    if (cache.has(arg)) return cache.get(arg);\n    const result = fn(arg);\n    cache.set(arg, result);\n    return result;\n  };\n}"
+  },
+  {
+    "id": "ts-1",
+    "title": "Generic Async Retry Helper",
+    "language": "TypeScript",
+    "question": "Retry a failing async function up to retries times with exponential backoff.",
+    "content": "export async function fetchWithRetry<T>(\n  fn: () => Promise<T>,\n  retries = 3,\n  delayMs = 200\n): Promise<T> {\n  try {\n    return await fn();\n  } catch (err) {\n    if (retries <= 0) throw err;\n    await new Promise((res) => setTimeout(res, delayMs));\n    return fetchWithRetry(fn, retries - 1, delayMs * 2);\n  }\n}"
+  },
+  {
+    "id": "ts-2",
+    "title": "Generic LRU Cache Class",
+    "language": "TypeScript",
+    "question": "Implement a fixed-capacity Least Recently Used cache with O(1) get and put.",
+    "content": "export class LRUCache<K, V> {\n  private map = new Map<K, V>();\n  constructor(private capacity: number) {}\n\n  get(key: K): V | undefined {\n    if (!this.map.has(key)) return undefined;\n    const val = this.map.get(key)!;\n    this.map.delete(key);\n    this.map.set(key, val);\n    return val;\n  }\n\n  put(key: K, value: V): void {\n    if (this.map.has(key)) this.map.delete(key);\n    else if (this.map.size >= this.capacity) {\n      const oldest = this.map.keys().next().value;\n      if (oldest !== undefined) this.map.delete(oldest);\n    }\n    this.map.set(key, value);\n  }\n}"
+  },
+  {
+    "id": "ts-3",
+    "title": "Typed Binary Search",
+    "language": "TypeScript",
+    "question": "Locate target in a sorted number array and return its index or -1.",
+    "content": "export function binarySearch(arr: number[], target: number): number {\n  let low = 0, high = arr.length - 1;\n  while (low <= high) {\n    const mid = low + Math.floor((high - low) / 2);\n    if (arr[mid] === target) return mid;\n    if (arr[mid] < target) low = mid + 1;\n    else high = mid - 1;\n  }\n  return -1;\n}"
+  },
+  {
+    "id": "ts-4",
+    "title": "Typed Debounce Scheduler",
+    "language": "TypeScript",
+    "question": "Delay invoking a callback until waitMs has passed since the last invocation.",
+    "content": "export function debounce<T extends (...args: unknown[]) => void>(\n  fn: T,\n  waitMs: number\n) {\n  let timer: ReturnType<typeof setTimeout> | null = null;\n  return (...args: Parameters<T>) => {\n    if (timer) clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), waitMs);\n  };\n}"
+  },
+  {
+    "id": "ts-5",
+    "title": "Group Anagrams Map",
+    "language": "TypeScript",
+    "question": "Group strings that share the same sorted character signature.",
+    "content": "export function groupAnagrams(words: string[]): string[][] {\n  const buckets = new Map<string, string[]>();\n  for (const word of words) {\n    const key = word.split('').sort().join('');\n    const list = buckets.get(key) ?? [];\n    list.push(word);\n    buckets.set(key, list);\n  }\n  return Array.from(buckets.values());\n}"
+  },
+  {
+    "id": "ts-6",
+    "title": "Pick Object Keys Utility",
+    "language": "TypeScript",
+    "question": "Return a new object containing only the specified keys from source.",
+    "content": "export function pickKeys<T extends object, K extends keyof T>(\n  source: T,\n  keys: K[]\n): Pick<T, K> {\n  const result = {} as Pick<T, K>;\n  for (const key of keys) {\n    result[key] = source[key];\n  }\n  return result;\n}"
+  },
+  {
+    "id": "ts-7",
+    "title": "Merge Overlapping Intervals",
+    "language": "TypeScript",
+    "question": "Sort and merge overlapping [start, end] numeric tuples into disjoint ranges.",
+    "content": "export function mergeIntervals(intervals: [number, number][]): [number, number][] {\n  if (intervals.length <= 1) return intervals;\n  intervals.sort((a, b) => a[0] - b[0]);\n  const merged: [number, number][] = [intervals[0]];\n  for (const [start, end] of intervals.slice(1)) {\n    const last = merged[merged.length - 1];\n    if (start <= last[1]) last[1] = Math.max(last[1], end);\n    else merged.push([start, end]);\n  }\n  return merged;\n}"
+  },
+  {
+    "id": "ts-8",
+    "title": "Safe Result Wrapper",
+    "language": "TypeScript",
+    "question": "Execute an async task and return a discriminated ok/error result tuple instead of throwing.",
+    "content": "type Result<T> = { ok: true; data: T } | { ok: false; error: unknown };\n\nexport async function tryCatch<T>(fn: () => Promise<T>): Promise<Result<T>> {\n  try {\n    const data = await fn();\n    return { ok: true, data };\n  } catch (error) {\n    return { ok: false, error };\n  }\n}"
+  },
+  {
+    "id": "ts-9",
+    "title": "Valid Parentheses Stack",
+    "language": "TypeScript",
+    "question": "Verify that every opening bracket matches its closing counterpart in order.",
+    "content": "export function isValidBrackets(s: string): boolean {\n  const stack: string[] = [];\n  const pairs: Record<string, string> = { ')': '(', ']': '[', '}': '{' };\n  for (const ch of s) {\n    if (ch in pairs) {\n      if (stack.pop() !== pairs[ch]) return false;\n    } else {\n      stack.push(ch);\n    }\n  }\n  return stack.length === 0;\n}"
+  },
+  {
+    "id": "ts-10",
+    "title": "Min-Heap Priority Queue",
+    "language": "TypeScript",
+    "question": "Implement a binary min-heap supporting push and pop in O(log n) time.",
+    "content": "export class MinHeap {\n  private data: number[] = [];\n\n  push(value: number): void {\n    this.data.push(value);\n    let i = this.data.length - 1;\n    while (i > 0) {\n      const p = Math.floor((i - 1) / 2);\n      if (this.data[p] <= this.data[i]) break;\n      [this.data[p], this.data[i]] = [this.data[i], this.data[p]];\n      i = p;\n    }\n  }\n\n  pop(): number | undefined {\n    if (this.data.length === 0) return undefined;\n    const top = this.data[0];\n    const last = this.data.pop()!;\n    if (this.data.length > 0) {\n      this.data[0] = last;\n      let i = 0;\n      while (true) {\n        const l = i * 2 + 1, r = i * 2 + 2;\n        let s = i;\n        if (l < this.data.length && this.data[l] < this.data[s]) s = l;\n        if (r < this.data.length && this.data[r] < this.data[s]) s = r;\n        if (s === i) break;\n        [this.data[i], this.data[s]] = [this.data[s], this.data[i]];\n        i = s;\n      }\n    }\n    return top;\n  }\n}"
+  }
+]
